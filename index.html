@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Anish Thota — Cloud &amp; DevOps Engineer</title>
+<meta content="Anish Thota — Cloud &amp; DevOps Engineer building modular Terraform/Terragrunt and AWS CDK infrastructure, Packer AMIs, GitHub Actions OIDC CI/CD pipelines, and unified observability." name="description"/>
+<meta content="Anish Thota — Cloud &amp; DevOps Engineer" property="og:title"/>
+<meta content="Cloud &amp; DevOps Engineer working across AWS, Terraform, Terragrunt, AWS CDK, Packer, Docker, GitHub Actions OIDC, AWS CodePipeline, and observability stacks." property="og:description"/>
+<meta content="website" property="og:type"/>
+<link href="./favicon.svg" rel="icon" type="image/svg+xml"/>
+
+
+
+<link href="./styles.css" rel="stylesheet"/>
+</head><body>
+<a class="skip" href="#overview">Skip to profile</a>
+<header><a class="brand" href="#overview"><b>AT</b> Anish Thota</a><nav aria-label="Main"><a href="#systems">Systems</a><a href="#experience">Experience</a><a href="#credentials">Stack</a><button id="theme" aria-label="Switch to dark theme">◐</button><a class="resume" href="./resumes/Anish%20Thota%20Cloud%20Engineer.pdf">Résumé ↗</a></nav></header>
+<main id="overview"><section class="hero"><div class="intro"><small class="location"><i></i> Hyderabad, India</small><h1>Cloud &amp;<br><em>DevOps</em><br>Engineer.</h1><p>I’m Anish Thota. I build AWS infrastructure and automate the path from a code change to a production release.</p><div class="actions"><a class="primary" href="#systems">Explore my work ↓</a><a href="mailto:anishthota96@gmail.com">Get in touch ↗</a></div></div>
+<figure class="pipeline">
+<figcaption><span><b aria-hidden="true">⌘</b> Release console</span><span>Simulation</span></figcaption>
+<div class="blueprint">
+<label for="change">Changed file</label>
+<select id="change"><option value="infra">infra/network/main.tf</option><option value="image">images/base.pkr.hcl</option><option value="lambda">functions/api/handler.py</option></select>
+<svg viewBox="0 0 480 245" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Path-filtered deployment workflow</title>
+<desc id="map-desc">A commit enters GitHub Actions. Its file path selects a Terraform, Packer, or Lambda job.</desc>
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#527177"/></pattern></defs>
+<rect width="480" height="245" fill="url(#dots)"/>
+<g class="wires" fill="none" stroke-linejoin="round">
+<path class="feed" d="M65 123 H168"/><path data-wire="infra" d="M218 123 H274 V48 H352"/>
+<path data-wire="image" d="M218 123 H352"/><path data-wire="lambda" d="M218 123 H274 V198 H352"/></g>
+<g transform="translate(49 123)"><path d="M0 -22 22 0 0 22 -22 0Z" fill="#ddac79"/><path d="M-8 -7 7 8 M-4 -3 5 -7" fill="none" stroke="#252e32" stroke-width="2"/><g fill="#252e32"><circle cx="-8" cy="-7" r="3"/><circle cx="5" cy="-7" r="3"/><circle cx="7" cy="8" r="3"/></g></g>
+<g transform="translate(192 122)"><path d="m-33 -17 33 -15 33 15 -33 16z" fill="#bce6cc"/><path d="m-33 -17 33 16v31l-33 -16z" fill="#68a89a"/><path d="m0 -1 33 -16v31l-33 16z" fill="#427c78"/><path d="m-25 -5 13 6m-13 1 13 6" stroke="#183a39" stroke-width="2"/></g>
+<g class="diagram-label"><text x="49" y="169">Commit</text><text x="192" y="175">GitHub Actions</text></g>
+<g class="job" data-job="infra" transform="translate(352 48)"><rect y="-19" width="106" height="38" rx="2"/><circle cx="12" r="3"/><text x="22" y="5">Terraform</text></g><g class="job" data-job="image" transform="translate(352 123)"><rect y="-19" width="106" height="38" rx="2"/><circle cx="12" r="3"/><text x="22" y="5">Packer</text></g><g class="job" data-job="lambda" transform="translate(352 198)"><rect y="-19" width="106" height="38" rx="2"/><circle cx="12" r="3"/><text x="22" y="5">Lambda</text></g></svg></div><div class="console"><output id="status" aria-live="polite">Network change selects the Terraform job.</output><button id="deploy">▷ Trace release</button></div></figure></section>
+<div class="stats"><a class="metric" href="#infrastructure"><strong>6–7 min</strong><span>Deploy time, down from 20 min ↗</span></a><a class="metric" href="#serverless"><strong>270+</strong><span>AWS Lambda functions ↗</span></a><a class="metric" href="#infrastructure"><strong>25+</strong><span>Isolated state units ↗</span></a></div>
+<section id="systems"><h2>Selected systems</h2><details id="infrastructure"><summary>Infrastructure delivery</summary><div class="case"><ol class="system-flow" aria-label="Workflow"><li>Detect changed units</li><li>Plan dependencies</li><li>Approve and apply</li></ol><small>TERRAFORM · TERRAGRUNT · GITHUB ACTIONS OIDC</small><p class="chapter-desc">
+                    Replaced a slow, fragile Terraform monolith with a modular Terraform and Terragrunt architecture across 20+ modules and 25+ isolated state units covering VPCs, Valkey, DynamoDB, API Gateway, and ALBs.
+                  </p><div class="chapter-note">
+<strong>20 mins down to 6–7 mins:</strong> Keyless GitHub Actions OIDC workflows scope DAG plans and applies strictly to changed units—paired with destroy blockers, drift checks, and gated prod deployments.
+                  </div></div></details><details id="images"><summary>Machine image builds</summary><div class="case"><ol class="system-flow" aria-label="Workflow"><li>Build runtime images</li><li>Publish AMI IDs</li><li>Roll out services</li></ol><small>PACKER · SSM · CODEDEPLOY · DOCKER</small><p class="chapter-desc">
+                    Decoupled Packer golden AMI builds (Java 25, Docker, Python 3.13) out of Terraform into parallel matrix pipelines, publishing AMI IDs to SSM Parameter Store with Grafana Alloy pre-configured.
+                  </p><div class="chapter-note">
+<strong>Automated app rollouts:</strong> Built GitHub Actions CI/CD across Python background services, 5 Java microservices, and Next.js SSR apps—automating Docker builds, S3 releases, rolling CodeDeploy ASG updates, and SSM systemd deploys.
+                  </div></div></details><details id="serverless"><summary>Serverless operations</summary><div class="case"><ol class="system-flow" aria-label="Workflow"><li>Filter changed paths</li><li>Publish a version</li><li>Promote the alias</li></ol><small>270+ AWS LAMBDAS · 14 LAYERS · DBMATE · OBSERVABILITY</small><p class="chapter-desc">
+                    Built path-filtered CI/CD workflows managing 270+ AWS Lambdas and 14 shared layers with SHA-256 S3 deduplication, versioned alias promotion, scheduled S3 cleanup, and cross-repo Terragrunt layer ARN syncing.
+                  </p><div class="chapter-note">
+<strong>Private DB &amp; telemetry:</strong> Automated private-VPC RDS PostgreSQL migrations (dbmate) via a self-hosted GitHub App runner with short-lived IAM tokens, alongside Prometheus, Loki, Tempo, and CloudWatch-to-Slack alerts.
+                  </div></div></details><details id="networking"><summary>Multi-account networking</summary><div class="case"><ol class="system-flow" aria-label="Workflow"><li>Synthesize CDK stacks</li><li>Update the pipeline</li><li>Deploy across accounts</li></ol><small>AWS CDK (PYTHON) · TRANSIT GATEWAY · CODEPIPELINE</small><p class="chapter-desc">
+                    Built Python AWS CDK stacks for a university Research IT storage PoC, connecting a central AWS Transit Gateway and hub networking account to multi-AZ spoke VPCs running EC2 ASGs, ALBs, and encrypted, versioned S3.
+                  </p><div class="chapter-note">
+<strong>Self-mutating CDK CI/CD:</strong> Automated multi-account delivery with AWS CodeCommit and CodePipeline (cdk synth), alongside campus VPN routing, AWS Transfer Family designs, and environment-parameterized CloudFormation runbooks.
+                  </div></div></details></section><section class="content-section" id="experience">
+<div class="container">
+<div class="section-top-row">
+<h2 class="section-heading">Experience</h2>
+
+</div>
+<div class="exp-grid">
+<article class="nb-card exp-card" data-stamp-reveal="">
+<div class="exp-header">
+<div>
+<h3 class="exp-role">Cloud &amp; DevOps Engineer</h3>
+<div class="exp-org">PiResearch Labs / PayIntelli · Cloud Infrastructure, Platform Engineering &amp; CI/CD · Hyderabad</div>
+</div>
+<span class="date-sticker nb-yellow tabular">Aug 2025 — Present</span>
+</div>
+<details class="role-work"><summary>Projects at PiResearch Labs</summary><ul class="role-projects">
+<li>Replaced a fragile Terraform monolith with a modular <strong>Terraform and Terragrunt</strong> architecture (20+ modules, 25+ isolated state units), migrating state so updates target only changed components across VPCs, Valkey, DynamoDB, and ALBs.</li>
+<li>Set up keyless <strong>GitHub Actions OIDC</strong> workflows running incremental <strong>DAG</strong> plans and applies scoped to changed units—cutting deploy time from <strong>20 mins to 6–7 mins</strong> vs. full-estate runs—with destroy blockers, drift checks, and gated prod deploys.</li>
+<li>Decoupled <strong>Packer</strong> golden AMI builds (Java 25, Docker, Python 3.13) out of Terraform into parallel matrix pipelines, publishing AMI IDs to <strong>SSM Parameter Store</strong> and pre-configuring <strong>Grafana Alloy</strong> (Prometheus, Loki, Tempo).</li>
+<li>Built <strong>GitHub Actions CI/CD</strong> pipelines across Python background services, 5 Java microservices, and Next.js SSR apps, automating <strong>Docker</strong> builds, S3 versioned releases, rolling <strong>AWS CodeDeploy</strong> ASG updates, and <strong>SSM</strong> systemd deploys.</li>
+<li>Built path-filtered CI/CD workflows for <strong>270+ AWS Lambdas</strong> and <strong>14 shared layers</strong> using SHA-256 S3 deduplication, versioned alias updates, scheduled S3 cleanup, and cross-repo triggers syncing layer ARNs via Terragrunt.</li>
+<li>Automated private-VPC <strong>RDS PostgreSQL</strong> migrations (<strong>dbmate</strong>) via a self-hosted GitHub App runner with short-lived IAM tokens, alongside reusable <strong>CloudWatch Alarms to Slack</strong> notifications via SNS and Lambda.</li>
+</ul></details>
+</article>
+<article class="nb-card exp-card" data-stamp-reveal="">
+<div class="exp-header">
+<div>
+<h3 class="exp-role">Freelance Cloud &amp; DevOps Engineer</h3>
+<div class="exp-org">Independent Consultant · International Clients · Remote</div>
+</div>
+<span class="date-sticker nb-sky tabular">2023 — 2025</span>
+</div>
+<details class="role-work"><summary>Projects at Independent consulting</summary><ul class="role-projects">
+<li>Built <strong>AWS CDK (Python)</strong> stacks for a <strong>university Research IT PoC</strong>, provisioning a central <strong>AWS Transit Gateway</strong>, multi-AZ spoke VPCs, <strong>EC2 Auto Scaling Groups / ALB</strong>, and versioned <strong>S3</strong> alongside campus VPN and <strong>AWS Transfer Family</strong> designs.</li>
+<li>Automated multi-account CDK delivery via self-mutating <strong>AWS CodePipeline</strong> and <strong>CodeCommit</strong> (cdk synth), standardizing environment-parameterized CloudFormation stages and deployment runbooks across hub and spoke accounts.</li>
+<li>Provisioned reproducible <strong>Terraform</strong> cloud infrastructure across <strong>AWS</strong> (S3, Glue, Lambda, RDS) and <strong>GCP</strong> (Cloud Run, Cloud Storage, Cloud SQL), pairing client workloads with <strong>GitHub Actions CI/CD</strong> and CloudWatch logging.</li>
+<li>Containerized Python APIs and streaming services (<strong>Apache Kafka</strong>, FastAPI, PostgreSQL) using <strong>Docker</strong> and <strong>Docker Compose</strong>, standardizing builds and service health checks across environments.</li>
+</ul></details>
+</article>
+</div>
+</div>
+</section><section class="content-section" id="credentials">
+<div class="container">
+<div class="section-top-row">
+<h2 class="section-heading">Recognition &amp; Stack</h2>
+
+</div>
+<div class="bento-grid">
+<article class="nb-card award-card col-12" data-stamp-reveal="">
+<div class="award-layout">
+<div>
+<span class="mono-badge nb-surface">3rd Place Nationwide · Out of 3,000+ Teams</span>
+<h3 class="bento-title">NABARD @ Global FinTech Fest 2026 (GFF)</h3>
+<p class="bento-copy">
+                  Secured 3rd place nationwide out of 3,000+ teams (Mumbai · Felicitated by NABARD, NPCI &amp; FCC) for an AI cash-flow and credit-risk platform for rural micro-enterprises, automating its GCP Compute Engine deployment pipeline via GitHub Actions (SSH/SCP) and systemd.
+                </p>
+</div>
+
+</div>
+</article>
+<div class="stack-search"><label for="tool-search">Find a tool</label><input id="tool-search" type="search" placeholder="Terraform, Docker, Grafana…" autocomplete="off"><output id="matches" aria-live="polite"></output></div>
+<article class="nb-card stack-card col-4" data-stamp-reveal="">
+<div class="stack-card-head nb-sky">Cloud Platforms (AWS &amp; GCP)</div>
+<div class="stack-card-body">
+              AWS (VPC · Transit Gateway · IAM · EC2 · ASG · ALB · Lambda · S3 · RDS · DynamoDB · SSM · SNS) · GCP (Cloud Run · Compute Engine · Cloud Storage · Cloud SQL)
+            </div>
+</article>
+<article class="nb-card stack-card col-4" data-stamp-reveal="">
+<div class="stack-card-head nb-yellow">IaC &amp; Cloud Services</div>
+<div class="stack-card-body">
+              Terraform · Terragrunt · AWS CDK (Python) · Packer · CloudFormation · API Gateway · ElastiCache (Valkey) · Secrets Manager · AWS Transfer Family
+            </div>
+</article>
+<article class="nb-card stack-card col-4" data-stamp-reveal="">
+<div class="stack-card-head nb-coral">CI/CD &amp; Automation</div>
+<div class="stack-card-body">
+              GitHub Actions · OIDC Federation · AWS CodePipeline · AWS CodeDeploy · AWS CodeCommit · Self-Hosted Runners · dbmate · Gradle
+            </div>
+</article>
+<article class="nb-card stack-card col-6" data-stamp-reveal="">
+<div class="stack-card-head nb-lime">Containers, Linux &amp; Scripting</div>
+<div class="stack-card-body">
+              Docker · Docker Compose · Linux (Ubuntu / Amazon Linux) · Systemd · Nginx · Python · Bash · HCL · SQL · YAML · Git
+            </div>
+</article>
+<article class="nb-card stack-card col-6" data-stamp-reveal="">
+<div class="stack-card-head nb-sky">Observability &amp; Data Platforms</div>
+<div class="stack-card-body">
+              AWS CloudWatch · Grafana Alloy · Prometheus · Loki · Tempo · OpenTelemetry · PostgreSQL · Amazon S3 · Amazon RDS · Apache Kafka · AWS Glue
+            </div>
+</article>
+<article class="nb-card cred-strip col-12" data-stamp-reveal="">
+<span>AWS Certified Cloud Practitioner</span>
+<span>B.Tech in Electronics &amp; Communications Engineering · ALIET (2019 – 2023)</span>
+</article>
+</div>
+</div>
+</section></main><footer><h2>Get in touch</h2><a href="mailto:anishthota96@gmail.com">anishthota96@gmail.com ↗</a><button id="copy">Copy email</button><output id="copied" aria-live="polite"></output><div class="social"><a href="#overview">Back to top ↑</a><a href="https://github.com/Anish6964">GitHub ↗</a><a href="https://www.linkedin.com/in/anishthota">LinkedIn ↗</a><a href="./resumes/Anish%20Thota%20Cloud%20Engineer.pdf" download>Download résumé ↓</a></div></footer><script src="./script.js" defer></script></body></html>
