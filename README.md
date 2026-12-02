@@ -1,40 +1,15 @@
-# Anish Thota — Cloud & DevOps Engineer Portfolio
+# Anish Thota | Cloud & DevOps Engineer
 
-Precision dark-first engineering portfolio with zero build step (`0` npm dependencies, native CSS + GSAP ScrollTrigger + interactive HTML5 canvas schematic) ready for free deployment on Vercel.
+The portfolio is a static site. The repository root contains the HTML, CSS, JavaScript, and Vercel configuration. The public résumé is in `resumes/`.
 
-## Local Preview
+## Local preview
 
-Double-click `index.html`, or run a local server:
+Run this command from the repository root and open http://127.0.0.1:8000.
 
-```bash
-python3 -m http.server 3000 --directory /Users/anishthota/Documents/Resumes/portfolio
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then visit `http://localhost:3000`.
+## Deployment
 
-## Deploy to Vercel (Free Hobby Tier)
-
-### Option A — 30-Second CLI Deploy
-From inside this `portfolio/` folder:
-
-```bash
-npx vercel --prod
-```
-
-*(Accept the defaults: Framework Preset = `Other`, Output Directory = `.`)*
-
-### Option B — GitHub Auto-Deploy (Recommended)
-1. Initialize git inside `/Users/anishthota/Documents/Resumes/portfolio` and push to a new repo (e.g., `github.com/Anish6964/portfolio`):
-   ```bash
-   cd /Users/anishthota/Documents/Resumes/portfolio
-   git init
-   git add .
-   git commit -m "Cloud & DevOps portfolio"
-   git branch -M main
-   git remote add origin https://github.com/Anish6964/portfolio.git
-   git push -u origin main
-   ```
-2. Go to [vercel.com/new](https://vercel.com/new), import `Anish6964/portfolio`, leave Build Command empty, and click **Deploy**.
-
-## Resume Asset
-`./resumes/Anish_Thota_Resume.pdf` powers the Download Resume buttons. Compile `../tex/Anish_Thota_DevOps_Cloud_Engineer_Resume.tex` in Overleaf and replace `./resumes/Anish_Thota_Resume.pdf` (optionally omitting the `tel:` line for a public copy).
+Use the repository root as the Vercel project root. Select the Other framework preset and leave the build command empty.
